@@ -38,10 +38,27 @@ window.addEventListener('DOMContentLoaded', () => {
 
   applyTheme(root.getAttribute('data-theme') || 'dark');
 
+  // Smooth switch: the whole page crossfades as one picture (View Transitions),
+  // or, in older browsers, every colour fades together. Skipped for reduced motion.
+  const switchTheme = (theme) => {
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calm) return applyTheme(theme);
+
+    if (document.startViewTransition) {
+      document.startViewTransition(() => applyTheme(theme));
+      return;
+    }
+
+    root.classList.add('theme-fading');
+    applyTheme(theme);
+    clearTimeout(switchTheme.timer);
+    switchTheme.timer = setTimeout(() => root.classList.remove('theme-fading'), 450);
+  };
+
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
       const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-      applyTheme(next);
+      switchTheme(next);
       try { localStorage.setItem('theme', next); } catch (e) {}
     });
   }
@@ -52,7 +69,7 @@ window.addEventListener('DOMContentLoaded', () => {
     mq.addEventListener('change', (event) => {
       let saved = null;
       try { saved = localStorage.getItem('theme'); } catch (e) {}
-      if (!saved) applyTheme(event.matches ? 'light' : 'dark');
+      if (!saved) switchTheme(event.matches ? 'light' : 'dark');
     });
   } catch (e) {}
 

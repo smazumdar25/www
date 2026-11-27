@@ -163,7 +163,28 @@ body {
   font-size: var(--fs-body);
   line-height: 1.6;
   min-height: 100vh;
-  transition: background-color 240ms var(--ease), color 240ms var(--ease);
+}
+
+/*-----------------------------------*\
+  #THEME SWITCH
+  Crossfade the whole page instead of flipping colours piece by piece.
+\*-----------------------------------*/
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* fallback for browsers without View Transitions: fade every colour together */
+:root.theme-fading *,
+:root.theme-fading *::before,
+:root.theme-fading *::after {
+  transition:
+    background-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 /*-----------------------------------*\
