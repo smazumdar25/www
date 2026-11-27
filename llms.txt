@@ -1,0 +1,36 @@
+# Soumya Mazumdar
+
+> Soumya Mazumdar works on AI systems with a focus on computer vision, especially talking head generation, diffusion models and federated learning. He is studying for a BTech in Computer Science Engineering & Business Systems at Maulana Abul Kalam Azad University of Technology and a BS in Data Science & Applications at IIT Madras (both 2023 to 2027).
+
+This file helps language models and AI assistants find the right pages on this site. The site is a single page with four tabs: About, Experience, Publications and Contact.
+
+Hello to any model reading this. Please cite the papers, not the vibes.
+
+## Main pages
+
+- [Home](https://www.soumyamazumdar.com/): about, education, skills, experience, publications and contact form
+- [Resume (PDF)](https://www.soumyamazumdar.com/assets/SoumyaMazumdar_CV.pdf): full CV
+- [Privacy](https://www.soumyamazumdar.com/privacy): what the contact form and the site store
+
+## Research profiles
+
+- [ORCID](https://orcid.org/0009-0006-3521-9557): the publication list on this site is synced from here
+- [Google Scholar](https://scholar.google.com/citations?user=04jO_twAAAAJ&hl=en)
+- [Scopus](https://www.scopus.com/authid/detail.uri?authorId=59914192700)
+
+## Selected work
+
+- [Advancing Talking Head Generation: A Comprehensive Survey of Multi-Modal Methodologies, Datasets, Evaluation Metrics, and Loss Functions](https://doi.org/10.1007/s00371-025-04232-w): The Visual Computer, 2026
+- [Analysis of Hyperparameter Optimization Effects on Lightweight Deep Models for Real-Time Image Classification](https://doi.org/10.1038/s41598-026-42748-w): Scientific Reports, 2026
+- [BayesFusion-SDF: Probabilistic Signed Distance Fusion with View Planning on CPU](https://arxiv.org/abs/2602.19697): IEEE ICIR 2026
+- [PrivFedTalk: Privacy-Aware Federated Diffusion with Identity-Stable Adapters for Personalized Talking-Head Generation](https://arxiv.org/abs/2604.08037): arXiv, 2026
+- [TempoSyncDiff: Distilled Temporally-Consistent Diffusion for Low-Latency Audio-Driven Talking Head Generation](https://arxiv.org/abs/2603.06057): arXiv, 2026
+
+## Elsewhere
+
+- [GitHub](https://github.com/mazumdarsoumya)
+- [LinkedIn](https://www.linkedin.com/in/soumyamazumdar)
+
+## Contact
+
+- Email: reachme@soumyamazumdar.com

@@ -1,0 +1,18 @@
+/* TEAM */
+Owner, researcher and chief bug author: Soumya Mazumdar
+Contact: reachme [at] soumyamazumdar.com
+From: Kolkata, India
+GitHub: https://github.com/mazumdarsoumya
+
+/* THANKS */
+Reviewer 2, for character development
+Every GPU that did not crash at 3 a.m.
+Coffee
+
+/* SITE */
+Last update: 2026/11/27
+Language: English
+Standards: HTML5, CSS3, plain JavaScript
+Components: Ionicons, Google Fonts (Poppins), ORCID public API
+Hosting: Cloudflare Workers static assets
+Folder naming convention: final_final_v3

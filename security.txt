@@ -1,0 +1,5 @@
+# Found a security issue on this site? Thank you. Please email first, gloat later.
+Contact: mailto:reachme@soumyamazumdar.com
+Expires: 2027-11-27T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://www.soumyamazumdar.com/.well-known/security.txt

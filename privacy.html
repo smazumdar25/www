@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy | Soumya Mazumdar</title>
+  <meta name="description" content="What soumyamazumdar.com collects, where it goes and how to ask for it to be deleted.">
+  <link rel="canonical" href="https://www.soumyamazumdar.com/privacy">
+  <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png">
+  <script>
+    (function () {
+      var t = 'dark';
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') t = saved;
+        else if (window.matchMedia('(prefers-color-scheme: light)').matches) t = 'light';
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/error.css">
+</head>
+<body>
+  <main class="doc">
+    <h1>Privacy</h1>
+    <p class="meta">Last updated 27 November 2026</p>
+
+    <p>Short version: this is a personal research website. It has no analytics, no ads and no account system. The only personal data it handles is what you type into the contact form.</p>
+
+    <h2>The contact form</h2>
+    <p>When you send a message, your name, email address and message go to a Google Apps Script that delivers them to Soumya. They are used to read and reply to your message, and for nothing else. They are not sold, shared or added to a mailing list.</p>
+    <p>Because the form runs on Google Apps Script, Google processes the data on Soumya's behalf under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's privacy policy</a>.</p>
+
+    <h2>What your browser stores</h2>
+    <p>The site sets no cookies of its own. It saves two small items in your browser's local storage:</p>
+    <ul>
+      <li><code>theme</code>: whether you picked dark or light, once you press the toggle</li>
+      <li><code>orcid-works-v1</code>: a copy of the public publication list from ORCID, kept for 12 hours so the page loads faster</li>
+    </ul>
+    <p>Clearing your browser's site data removes both.</p>
+
+    <h2>Services the page loads from</h2>
+    <p>To show the page, your browser fetches files from a few other services. Each of them can see your IP address, as any website you visit can:</p>
+    <ul>
+      <li>Cloudflare, which hosts the site</li>
+      <li>Google Fonts, for the Poppins typeface</li>
+      <li>unpkg, for the icons</li>
+      <li>Simple Icons, for the Google Scholar, ORCID and Scopus logos</li>
+      <li>ORCID, for the public publication list</li>
+      <li>Google Maps, only when you open the Contact tab. Google may set its own cookies inside the map.</li>
+    </ul>
+
+    <h2>Deleting your message</h2>
+    <p>Email <a href="mailto:reachme@soumyamazumdar.com">reachme@soumyamazumdar.com</a> and ask. Your message will be deleted and you will get a reply confirming it.</p>
+
+    <h2>Changes</h2>
+    <p>If anything here changes, this page will be updated and the date at the top will move. No dramatic announcement, no pop-up.</p>
+
+    <a class="btn btn-secondary back" href="/">Back to the site</a>
+  </main>
+</body>
+</html>

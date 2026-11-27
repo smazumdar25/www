@@ -1,0 +1,16 @@
+# Applies to every response
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+# Images and icons rarely change: let browsers keep them for a week
+/assets/images/*
+  Cache-Control: public, max-age=604800
+/assets/icons/*
+  Cache-Control: public, max-age=604800
+
+# Error pages should never show up in search results
+/errors/*
+  X-Robots-Tag: noindex

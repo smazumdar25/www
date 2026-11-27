@@ -5,12 +5,71 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Soumya Mazumdar</title>
+  <title>Soumya Mazumdar | AI and Computer Vision Research</title>
+  <meta name="description" content="Soumya Mazumdar works on AI systems with a focus on computer vision: talking head generation, diffusion models and federated learning. Publications, experience and contact.">
+  <meta name="author" content="Soumya Mazumdar">
+  <link rel="canonical" href="https://www.soumyamazumdar.com/">
+  <meta name="theme-color" content="#080808">
+
+  <!-- link previews (WhatsApp, LinkedIn, X, Slack) -->
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Soumya Mazumdar">
+  <meta property="og:title" content="Soumya Mazumdar | AI and Computer Vision Research">
+  <meta property="og:description" content="Talking head generation, diffusion models and federated learning. Publications, experience and contact.">
+  <meta property="og:url" content="https://www.soumyamazumdar.com/">
+  <meta property="og:image" content="https://www.soumyamazumdar.com/assets/images/Photo.png">
+  <meta property="og:image:width" content="500">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Portrait of Soumya Mazumdar">
+  <meta property="profile:first_name" content="Soumya">
+  <meta property="profile:last_name" content="Mazumdar">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Soumya Mazumdar",
+    "url": "https://www.soumyamazumdar.com/",
+    "image": "https://www.soumyamazumdar.com/assets/images/Photo.png",
+    "email": "mailto:reachme@soumyamazumdar.com",
+    "knowsAbout": ["Computer vision", "Talking head generation", "Diffusion models", "Federated learning", "Machine learning"],
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Maulana Abul Kalam Azad University of Technology" },
+      { "@type": "CollegeOrUniversity", "name": "Indian Institute of Technology Madras" }
+    ],
+    "sameAs": [
+      "https://orcid.org/0009-0006-3521-9557",
+      "https://scholar.google.com/citations?user=04jO_twAAAAJ",
+      "https://www.scopus.com/authid/detail.uri?authorId=59914192700",
+      "https://github.com/mazumdarsoumya",
+      "https://www.linkedin.com/in/soumyamazumdar"
+    ]
+  }
+  </script>
+
+  <!-- theme: saved choice, else the device setting. Runs before paint -->
+  <script>
+    (function () {
+      var theme = 'dark';
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+        else if (window.matchMedia('(prefers-color-scheme: light)').matches) theme = 'light';
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'light' ? '#929DA7' : '#080808');
+    })();
+  </script>
 
   <!--
     - favicon
   -->
-  <link rel="shortcut icon" href="assets/images/Signature.png" type="image/x-icon">
+  <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
 
   <!--
     - custom css link
@@ -22,7 +81,7 @@
   -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 
 
 </head>
@@ -40,6 +99,10 @@
     -->
 
 <aside class="sidebar" data-sidebar>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme">
+    <ion-icon class="icon-moon" name="moon-outline" aria-hidden="true"></ion-icon>
+    <ion-icon class="icon-sun" name="sunny-outline" aria-hidden="true"></ion-icon>
+  </button>
   <div class="sidebar-top">
     <figure class="avatar-box">
       <img src="assets/images/Photo.png" alt="Soumya Mazumdar" width="80">
@@ -49,7 +112,7 @@
       <h1 class="name" title="Soumya Mazumdar">Soumya Mazumdar</h1>
       <p class="title">
         <span class="prefix">I am</span>
-        <span class="dynamic"></span>
+        <span class="dynamic">Researcher</span>
       </p>
 
       <div class="focus-tags">
@@ -60,7 +123,7 @@
       </div>
 
       <div class="sidebar-actions">
-        <a href="assets/SoumyaMazumdar_CV.pdf" class="sidebar-btn primary" target="_blank">Resume</a>
+        <a href="assets/SoumyaMazumdar_CV.pdf" class="sidebar-btn primary" target="_blank" rel="noopener">Resume</a>
         <button class="sidebar-btn secondary chat-btn" id="contact-shortcut" type="button"><span>Let's Talk</span></button>
       </div>
     </div>
@@ -97,38 +160,41 @@
 
 <ul class="social-list">
   <li class="social-item">
-    <a href="https://www.linkedin.com/in/soumyamazumdar" target="_blank" class="social-link">
+    <a href="https://www.linkedin.com/in/soumyamazumdar" target="_blank" class="social-link" rel="noopener noreferrer" aria-label="LinkedIn">
       <ion-icon name="logo-linkedin"></ion-icon>
     </a>
   </li>
 
   <li class="social-item">
-    <a href="https://www.instagram.com/soumyamazumdar" target="_blank" class="social-link">
+    <a href="https://www.instagram.com/soumyamazumdar" target="_blank" class="social-link" rel="noopener noreferrer" aria-label="Instagram">
       <ion-icon name="logo-instagram"></ion-icon>
     </a>
   </li>
 
   <li class="social-item">
-    <a href="https://github.com/mazumdarsoumya" target="_blank" class="social-link">
+    <a href="https://github.com/mazumdarsoumya" target="_blank" class="social-link" rel="noopener noreferrer" aria-label="GitHub">
       <ion-icon name="logo-github"></ion-icon>
     </a>
   </li>
 
   <li class="social-item">
-    <a href="https://scholar.google.com/citations?user=04jO_twAAAAJ&hl=en" target="_blank" class="social-link">
-      <img class="brand-icon" src="https://cdn.simpleicons.org/googlescholar/9aa0a6" alt="Google Scholar">
+    <a href="https://scholar.google.com/citations?user=04jO_twAAAAJ&hl=en" target="_blank" class="social-link" rel="noopener noreferrer" aria-label="Google Scholar">
+      <img class="brand-icon on-dark" src="https://cdn.simpleicons.org/googlescholar/9C9A99" alt="Google Scholar" width="18" height="18">
+      <img class="brand-icon on-light" src="https://cdn.simpleicons.org/googlescholar/2B2E35" alt="" width="18" height="18">
     </a>
   </li>
 
   <li class="social-item">
-    <a href="https://orcid.org/0009-0006-3521-9557" target="_blank" class="social-link">
-      <img class="brand-icon" src="https://cdn.simpleicons.org/orcid/9aa0a6" alt="ORCID">
+    <a href="https://orcid.org/0009-0006-3521-9557" target="_blank" class="social-link" rel="noopener noreferrer" aria-label="ORCID">
+      <img class="brand-icon on-dark" src="https://cdn.simpleicons.org/orcid/9C9A99" alt="ORCID" width="18" height="18">
+      <img class="brand-icon on-light" src="https://cdn.simpleicons.org/orcid/2B2E35" alt="" width="18" height="18">
     </a>
   </li>
 
   <li class="social-item">
-    <a href="https://www.scopus.com/authid/detail.uri?authorId=59914192700" target="_blank" class="social-link">
-      <img class="brand-icon" src="https://cdn.simpleicons.org/scopus/9aa0a6" alt="Scopus">
+    <a href="https://www.scopus.com/authid/detail.uri?authorId=59914192700" target="_blank" class="social-link" rel="noopener noreferrer" aria-label="Scopus">
+      <img class="brand-icon on-dark" src="https://cdn.simpleicons.org/scopus/9C9A99" alt="Scopus" width="18" height="18">
+      <img class="brand-icon on-light" src="https://cdn.simpleicons.org/scopus/2B2E35" alt="" width="18" height="18">
     </a>
   </li>
 </ul>
@@ -218,21 +284,21 @@
   </div>
 
   <ul class="clients-list">
-    <li class="clients-item"><a href="#"><img src="./assets/images/logo-1-color.png" alt="Python"></a></li>
-    <li class="clients-item"><a href="#"><img src="./assets/images/logo-2-color.svg" alt="LaTeX"></a></li>
-    <li class="clients-item"><a href="#"><img src="./assets/images/logo-9-color.png" alt="Flask"></a></li>
-    <li class="clients-item"><a href="#"><img src="./assets/images/logo-7-color.png" alt="C"></a></li>
-    <li class="clients-item"><a href="#"><img src="./assets/images/logo-8-color.png" alt="C++"></a></li>
-    <li class="clients-item"><a href="#"><img src="./assets/images/logo-11-color.png" alt="C#"></a></li>
-    <li class="clients-item"><a href="#"><img src="./assets/images/logo-3-color.png" alt="HTML5"></a></li>
-    <li class="clients-item"><a href="#"><img src="./assets/images/logo-4-color.webp" alt="CSS3"></a></li>
-    <li class="clients-item"><a href="#"><img src="./assets/images/logo-5-color.png" alt="JavaScript"></a></li>
-    <li class="clients-item"><a href="#"><img src="./assets/images/logo-6-color.png" alt="Bootstrap"></a></li>
-    <li class="clients-item"><a href="#"><img src="./assets/images/logo-10-color.png" alt="MS Office"></a></li>
-    <li class="clients-item"><a href="#"><img src="./assets/images/logo-15-color.png" alt="G Suite"></a></li>
-    <li class="clients-item"><a href="#"><img src="./assets/images/logo-12-color.png" alt="Visual Studio"></a></li>
-    <li class="clients-item"><a href="#"><img src="./assets/images/logo-13-color.png" alt="MATLAB"></a></li>
-    <li class="clients-item"><a href="#"><img src="./assets/images/logo-14-color.svg" alt="NumPy"></a></li>
+    <li class="clients-item"><a href="#" tabindex="-1" draggable="false"><img src="./assets/images/logo-1-color.png" alt="Python"></a></li>
+    <li class="clients-item"><a href="#" tabindex="-1" draggable="false"><img src="./assets/images/logo-2-color.svg" alt="LaTeX"></a></li>
+    <li class="clients-item"><a href="#" tabindex="-1" draggable="false"><img src="./assets/images/logo-9-color.png" alt="Flask" class="ink-logo"></a></li>
+    <li class="clients-item"><a href="#" tabindex="-1" draggable="false"><img src="./assets/images/logo-7-color.png" alt="C"></a></li>
+    <li class="clients-item"><a href="#" tabindex="-1" draggable="false"><img src="./assets/images/logo-8-color.png" alt="C++"></a></li>
+    <li class="clients-item"><a href="#" tabindex="-1" draggable="false"><img src="./assets/images/logo-11-color.png" alt="C#"></a></li>
+    <li class="clients-item"><a href="#" tabindex="-1" draggable="false"><img src="./assets/images/logo-3-color.png" alt="HTML5"></a></li>
+    <li class="clients-item"><a href="#" tabindex="-1" draggable="false"><img src="./assets/images/logo-4-color.webp" alt="CSS3"></a></li>
+    <li class="clients-item"><a href="#" tabindex="-1" draggable="false"><img src="./assets/images/logo-5-color.png" alt="JavaScript"></a></li>
+    <li class="clients-item"><a href="#" tabindex="-1" draggable="false"><img src="./assets/images/logo-6-color.png" alt="Bootstrap"></a></li>
+    <li class="clients-item"><a href="#" tabindex="-1" draggable="false"><img src="./assets/images/logo-10-color.png" alt="MS Office"></a></li>
+    <li class="clients-item"><a href="#" tabindex="-1" draggable="false"><img src="./assets/images/logo-15-color.png" alt="G Suite"></a></li>
+    <li class="clients-item"><a href="#" tabindex="-1" draggable="false"><img src="./assets/images/logo-12-color.png" alt="Visual Studio"></a></li>
+    <li class="clients-item"><a href="#" tabindex="-1" draggable="false"><img src="./assets/images/logo-13-color.png" alt="MATLAB"></a></li>
+    <li class="clients-item"><a href="#" tabindex="-1" draggable="false"><img src="./assets/images/logo-14-color.svg" alt="NumPy"></a></li>
   </ul>
 </section>
 
@@ -391,6 +457,8 @@
     <li class="filter-item"><button data-filter="arXiv">arXiv</button></li>
   </ul>
 
+  <!-- Works on your ORCID record are added automatically by assets/js/publications.js.
+       Add an entry here only for work that is not on ORCID, or to override how one is shown. -->
   <section class="yearwise">
 
     <h3 class="year-heading">Journal</h3>
@@ -823,6 +891,7 @@
       </form>
 
       <p id="form-status" class="form-status"></p>
+      <p class="form-note">Your details are only used to reply. <a href="/privacy">How the form handles them</a></p>
     </section>
   </div>
 
@@ -837,22 +906,15 @@
 
 
 
-  <!-- your Publications article goes above this -->
-<!-- it must include: <script type="text/plain" id="bib-inline"> ... </script> -->
-
 <!-- Custom site JS -->
 <script src="script.js" defer></script>
 
-<!-- Icons (optional) -->
-<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
-
-<!-- BibTeX parser (must be before publications.js) -->
-<script src="https://cdn.jsdelivr.net/npm/bibtex-parse-js@2.0.2/dist/bibtexParse.min.js" defer></script>
-
-<!-- Our renderer (inline-only version you’re using) -->
+<!-- Publications: adds new works from your ORCID record -->
 <script src="./assets/js/publications.js" defer></script>
 
+<!-- Icons -->
+<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
 
 </body>
 

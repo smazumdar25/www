@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>401 Unauthorized | Soumya Mazumdar</title>
+  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="Unauthorized: This part asks for credentials, and none came with the request.">
+  <link rel="icon" href="/assets/images/Signature.png" type="image/png">
+  <script>
+    (function () {
+      var t = 'dark';
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') t = saved;
+        else if (window.matchMedia('(prefers-color-scheme: light)').matches) t = 'light';
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/error.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="grid">
+      <div class="avatar-card">
+        <div class="avatar-ring">
+          <img src="/assets/images/Photo_Avatar.png" alt="Soumya Mazumdar avatar" width="192" height="192">
+        </div>
+        <div class="code-chip"><span class="dot"></span><span class="chip-code">401</span>Credentials not found</div>
+        <p class="caption">Soumya checked the guest list. Your name was saved in a folder called final_final_v3, which nobody can open.</p>
+      </div>
+      <div class="content">
+        <h1>Who goes there<span class="mark">.</span></h1>
+        <h2>This part asks for credentials, and none came with the request.</h2>
+        <p>There is no login anywhere on this website, so if you landed here from a link, the link is almost certainly pointing somewhere it shouldn't.</p>
+        <p>Everything public lives on the home page, including the resume and every publication.</p>
+        <ul class="fun-list">
+          <li><strong>What it means:</strong> Missing or invalid authentication credentials.</li>
+          <li><strong>Diagnosis:</strong> a link to a door that does not have a handle.</li>
+          <li><strong>Status:</strong> bouncer on duty, guest list empty.</li>
+          <li><strong>Recommended action:</strong> head to the home page, where everyone is welcome.</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary" href="/">Take me home</a>
+          <a class="btn btn-secondary" href="/assets/SoumyaMazumdar_CV.pdf" target="_blank" rel="noopener">Open resume</a>
+        </div>
+        <p class="footer-note">Error 401: authentication required, cake not included.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

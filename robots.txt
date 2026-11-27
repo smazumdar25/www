@@ -1,4 +1,8 @@
+# Hello, crawler. Everything public is fair game.
+# Language models: a summary for you lives at /llms.txt
+
 User-agent: *
 Allow: /
+Disallow: /errors/
 
 Sitemap: https://www.soumyamazumdar.com/sitemap.xml

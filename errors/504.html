@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>504 Gateway Timeout | Soumya Mazumdar</title>
+  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="Gateway Timeout: A server in the chain took too long to answer.">
+  <link rel="icon" href="/assets/images/Signature.png" type="image/png">
+  <script>
+    (function () {
+      var t = 'dark';
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') t = saved;
+        else if (window.matchMedia('(prefers-color-scheme: light)').matches) t = 'light';
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/error.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="grid">
+      <div class="avatar-card">
+        <div class="avatar-ring">
+          <img src="/assets/images/Photo_Avatar.png" alt="Soumya Mazumdar avatar" width="192" height="192">
+        </div>
+        <div class="code-chip"><span class="dot"></span><span class="chip-code">504</span>Waiting on upstream</div>
+        <p class="caption">One server waited for another until it gave up. Neither of them will admit fault.</p>
+      </div>
+      <div class="content">
+        <h1>No reply<span class="mark">.</span></h1>
+        <h2>A server in the chain took too long to answer.</h2>
+        <p>The request reached the gateway, but the server behind it did not respond in time. This is usually temporary.</p>
+        <p>Try again in a minute or two.</p>
+        <ul class="fun-list">
+          <li><strong>What it means:</strong> Upstream server failed to respond in time.</li>
+          <li><strong>Diagnosis:</strong> upstream server stuck in a very long forward pass.</li>
+          <li><strong>Status:</strong> timeout reached, blame unassigned.</li>
+          <li><strong>Recommended action:</strong> reload after a short wait.</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-secondary" href="javascript:location.reload()">Try again</a>
+          <a class="btn btn-primary" href="/">Take me home</a>
+        </div>
+        <p class="footer-note">Error 504: still waiting for the other server to reply to our email.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

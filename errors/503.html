@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>503 Service Unavailable | Soumya Mazumdar</title>
+  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="Service Unavailable: The website is temporarily unavailable.">
+  <link rel="icon" href="/assets/images/Signature.png" type="image/png">
+  <script>
+    (function () {
+      var t = 'dark';
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') t = saved;
+        else if (window.matchMedia('(prefers-color-scheme: light)').matches) t = 'light';
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/error.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="grid">
+      <div class="avatar-card">
+        <div class="avatar-ring">
+          <img src="/assets/images/Photo_Avatar.png" alt="Soumya Mazumdar avatar" width="192" height="192">
+        </div>
+        <div class="code-chip"><span class="dot"></span><span class="chip-code">503</span>Retraining in progress</div>
+        <p class="caption">The site is offline for maintenance or overloaded. It will return once the current epoch finishes.</p>
+      </div>
+      <div class="content">
+        <h1>Back soon<span class="mark">.</span></h1>
+        <h2>The website is temporarily unavailable.</h2>
+        <p>Either maintenance is running or too many people arrived at once. Both are short-lived.</p>
+        <p>The resume and publications will be right here when it comes back.</p>
+        <ul class="fun-list">
+          <li><strong>What it means:</strong> Server is temporarily overloaded or down for maintenance.</li>
+          <li><strong>Diagnosis:</strong> planned downtime or a sudden crowd.</li>
+          <li><strong>Status:</strong> checkpoint saving, please do not unplug.</li>
+          <li><strong>Recommended action:</strong> come back in a few minutes.</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-secondary" href="javascript:location.reload()">Try again</a>
+          <a class="btn btn-primary" href="/">Take me home</a>
+        </div>
+        <p class="footer-note">Error 503: estimated time remaining is unknown, like every progress bar.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

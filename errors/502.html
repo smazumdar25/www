@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>502 Bad Gateway | Soumya Mazumdar</title>
+  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="Bad Gateway: One server passed along a response that the other could not use.">
+  <link rel="icon" href="/assets/images/Signature.png" type="image/png">
+  <script>
+    (function () {
+      var t = 'dark';
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') t = saved;
+        else if (window.matchMedia('(prefers-color-scheme: light)').matches) t = 'light';
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/error.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="grid">
+      <div class="avatar-card">
+        <div class="avatar-ring">
+          <img src="/assets/images/Photo_Avatar.png" alt="Soumya Mazumdar avatar" width="192" height="192">
+        </div>
+        <div class="code-chip"><span class="dot"></span><span class="chip-code">502</span>Upstream hallucination</div>
+        <p class="caption">The server asked another server for this page and got back an answer it did not trust.</p>
+      </div>
+      <div class="content">
+        <h1>Lost in transit<span class="mark">.</span></h1>
+        <h2>One server passed along a response that the other could not use.</h2>
+        <p>Somewhere between the visitor and the website, a relay received a broken reply. These errors tend to be brief and fix themselves.</p>
+        <p>A reload in a minute usually brings everything back.</p>
+        <ul class="fun-list">
+          <li><strong>What it means:</strong> Invalid response received from an upstream server.</li>
+          <li><strong>Diagnosis:</strong> two servers disagreeing about the facts.</li>
+          <li><strong>Status:</strong> peer review in progress.</li>
+          <li><strong>Recommended action:</strong> reload shortly.</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-secondary" href="javascript:location.reload()">Try again</a>
+          <a class="btn btn-primary" href="/">Take me home</a>
+        </div>
+        <p class="footer-note">Error 502: the upstream response failed the sanity check.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>429 Too Many Requests | Soumya Mazumdar</title>
+  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="Too Many Requests: Too many requests arrived in a short time, so the server asked for a breather.">
+  <link rel="icon" href="/assets/images/Signature.png" type="image/png">
+  <script>
+    (function () {
+      var t = 'dark';
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') t = saved;
+        else if (window.matchMedia('(prefers-color-scheme: light)').matches) t = 'light';
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/error.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="grid">
+      <div class="avatar-card">
+        <div class="avatar-ring">
+          <img src="/assets/images/Photo_Avatar.png" alt="Soumya Mazumdar avatar" width="192" height="192">
+        </div>
+        <div class="code-chip"><span class="dot"></span><span class="chip-code">429</span>Rate limited</div>
+        <p class="caption">You clicked faster than a GPU cluster the night before a conference deadline.</p>
+      </div>
+      <div class="content">
+        <h1>Slow down<span class="mark">.</span></h1>
+        <h2>Too many requests arrived in a short time, so the server asked for a breather.</h2>
+        <p>This limit exists to keep the site up for everyone. A normal visitor almost never sees it, so a script or a very enthusiastic refresh finger is the likely cause.</p>
+        <p>Wait a minute and the page will load again as usual.</p>
+        <ul class="fun-list">
+          <li><strong>What it means:</strong> Client sent too many requests in a given time.</li>
+          <li><strong>Diagnosis:</strong> request rate above the learning rate.</li>
+          <li><strong>Status:</strong> cooling down, fans spinning.</li>
+          <li><strong>Recommended action:</strong> wait about a minute, then reload.</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-secondary" href="javascript:location.reload()">Try again</a>
+          <a class="btn btn-primary" href="/">Take me home</a>
+        </div>
+        <p class="footer-note">Error 429: please retry with exponential backoff, or a cup of tea.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

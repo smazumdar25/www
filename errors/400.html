@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>400 Bad Request | Soumya Mazumdar</title>
+  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="Bad Request: The server read your request twice and still could not parse it.">
+  <link rel="icon" href="/assets/images/Signature.png" type="image/png">
+  <script>
+    (function () {
+      var t = 'dark';
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') t = saved;
+        else if (window.matchMedia('(prefers-color-scheme: light)').matches) t = 'light';
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/error.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="grid">
+      <div class="avatar-card">
+        <div class="avatar-ring">
+          <img src="/assets/images/Photo_Avatar.png" alt="Soumya Mazumdar avatar" width="192" height="192">
+        </div>
+        <div class="code-chip"><span class="dot"></span><span class="chip-code">400</span>Input shape mismatch</div>
+        <p class="caption">Expected a request of shape (1, sensible). Received something closer to soup.</p>
+      </div>
+      <div class="content">
+        <h1>Huh<span class="mark">.</span></h1>
+        <h2>The server read your request twice and still could not parse it.</h2>
+        <p>Usually this means a link got cut off, a form sent half its data, or something in the address bar was typed by a very tired hand.</p>
+        <p>Nothing is broken on your side for good. A fresh, clean request should go through.</p>
+        <ul class="fun-list">
+          <li><strong>What it means:</strong> Invalid syntax or malformed request.</li>
+          <li><strong>Diagnosis:</strong> malformed input, probably copy-pasted with a stray character attached.</li>
+          <li><strong>Status:</strong> server confused, still polite.</li>
+          <li><strong>Recommended action:</strong> go back and try the link again.</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary" href="/">Take me home</a>
+          <a class="btn btn-secondary" href="javascript:history.back()">Go back</a>
+        </div>
+        <p class="footer-note">Error 400: the request failed validation before it reached the first layer.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

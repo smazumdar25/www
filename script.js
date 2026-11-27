@@ -19,6 +19,44 @@ window.addEventListener('DOMContentLoaded', () => {
   // }
 
   /* =========================
+     Theme toggle (dark / light)
+     ========================= */
+  const root = document.documentElement;
+  const themeToggle = $('[data-theme-toggle]');
+  const themeMeta = $('meta[name="theme-color"]');
+
+  const applyTheme = (theme) => {
+    root.setAttribute('data-theme', theme);
+    if (themeMeta) themeMeta.setAttribute('content', theme === 'light' ? '#929DA7' : '#080808');
+    if (themeToggle) {
+      themeToggle.setAttribute(
+        'aria-label',
+        theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'
+      );
+    }
+  };
+
+  applyTheme(root.getAttribute('data-theme') || 'dark');
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  }
+
+  // follow the device setting until the visitor picks a theme
+  try {
+    const mq = window.matchMedia('(prefers-color-scheme: light)');
+    mq.addEventListener('change', (event) => {
+      let saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      if (!saved) applyTheme(event.matches ? 'light' : 'dark');
+    });
+  } catch (e) {}
+
+  /* =========================
      Typing "I am ..." effect
      ========================= */
   const dynamicText = $('.dynamic');
@@ -140,6 +178,13 @@ window.addEventListener('DOMContentLoaded', () => {
     });
 
     updatePageTitle(targetPage);
+
+    // phone and tablet: if the visitor had scrolled down, bring the new tab into view
+    const topbar = $('.content-topbar');
+    if (topbar && window.innerWidth < 1100) {
+      const top = topbar.getBoundingClientRect().top + window.scrollY - 12;
+      if (window.scrollY > top) window.scrollTo({ top, behavior: 'auto' });
+    }
   };
 
   navLinks.forEach((link) => {
@@ -196,81 +241,87 @@ window.addEventListener('DOMContentLoaded', () => {
       '(prefers-reduced-motion: reduce)'
     ).matches;
 
-    const isDesktop = () => window.innerWidth >= 1024;
-
     if (!skillsList.dataset.loopReady) {
       const originals = [...skillsList.children];
       originals.forEach((item) => {
-        skillsList.appendChild(item.cloneNode(true));
+        const copy = item.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        skillsList.appendChild(copy);
       });
       skillsList.dataset.loopReady = 'true';
     }
 
-    let autoMove = true;
+    // pixels per second, so speed is the same on 60 Hz and 120 Hz screens
+    const SPEED = 36;
+    let paused = false;
     let dragging = false;
+    let moved = false;
     let startX = 0;
     let startLeft = 0;
+    let position = skillsList.scrollLeft;
+    let last = performance.now();
 
-    const animateSkills = () => {
-      if (autoMove && !dragging && isDesktop() && !prefersReducedMotion) {
-        skillsList.scrollLeft += 1;
+    const animateSkills = (now) => {
+      const dt = Math.min(now - last, 64) / 1000;
+      last = now;
 
-        if (skillsList.scrollLeft >= skillsList.scrollWidth / 2) {
-          skillsList.scrollLeft = 0;
-        }
+      if (!paused && !dragging && !prefersReducedMotion) {
+        const half = skillsList.scrollWidth / 2;
+        position += SPEED * dt;
+        if (position >= half) position -= half;
+        // Safari rounds scrollLeft, so keep the float separately
+        skillsList.scrollLeft = Math.round(position);
+      } else {
+        position = skillsList.scrollLeft;
       }
 
       requestAnimationFrame(animateSkills);
     };
 
-    skillsList.addEventListener('mouseenter', () => {
-      autoMove = false;
-    });
-
-    skillsList.addEventListener('mouseleave', () => {
-      if (!dragging) autoMove = true;
-    });
+    skillsList.addEventListener('mouseenter', () => { paused = true; });
+    skillsList.addEventListener('mouseleave', () => { if (!dragging) paused = false; });
 
     skillsList.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'mouse') return; // touch uses native scrolling
       dragging = true;
-      autoMove = false;
+      moved = false;
       startX = event.clientX;
       startLeft = skillsList.scrollLeft;
       skillsList.classList.add('dragging');
-
-      if (skillsList.setPointerCapture) {
-        skillsList.setPointerCapture(event.pointerId);
-      }
+      if (skillsList.setPointerCapture) skillsList.setPointerCapture(event.pointerId);
     });
 
     skillsList.addEventListener('pointermove', (event) => {
       if (!dragging) return;
       const delta = event.clientX - startX;
+      if (Math.abs(delta) > 3) moved = true;
       skillsList.scrollLeft = startLeft - delta;
     });
 
     const stopDragging = () => {
+      if (!dragging) return;
       dragging = false;
-      autoMove = true;
+      position = skillsList.scrollLeft;
       skillsList.classList.remove('dragging');
     };
 
     skillsList.addEventListener('pointerup', stopDragging);
     skillsList.addEventListener('pointercancel', stopDragging);
-    skillsList.addEventListener('pointerleave', () => {
-      if (dragging) stopDragging();
+
+    // touch: pause while the finger is on the row
+    skillsList.addEventListener('touchstart', () => { paused = true; }, { passive: true });
+    skillsList.addEventListener('touchend', () => {
+      position = skillsList.scrollLeft;
+      setTimeout(() => { paused = false; }, 1500);
+    }, { passive: true });
+
+    // tiles are not links; a drag must not count as a click
+    skillsList.addEventListener('click', (event) => {
+      event.preventDefault();
+      if (moved) event.stopPropagation();
     });
 
-    skillsList.addEventListener(
-      'wheel',
-      (event) => {
-        event.preventDefault();
-        skillsList.scrollLeft += event.deltaY + event.deltaX;
-      },
-      { passive: false }
-    );
-
-    animateSkills();
+    requestAnimationFrame(animateSkills);
   }
 
   /* =========================
@@ -323,7 +374,7 @@ window.addEventListener('DOMContentLoaded', () => {
       const message = contactForm.message?.value?.trim();
 
       if (!fullname || !email || !message) {
-        setStatus('❗ Please fill out all fields.', 'error show');
+        setStatus('Please fill in all three fields', 'error show');
         return;
       }
 
@@ -332,7 +383,7 @@ window.addEventListener('DOMContentLoaded', () => {
         submitBtn.setAttribute('aria-disabled', 'true');
       }
 
-      setStatus('⏳ Sending...', 'loading show');
+      setStatus('Sending', 'loading show');
 
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 15000);
@@ -360,17 +411,17 @@ window.addEventListener('DOMContentLoaded', () => {
         const wasOpaque = res && res.type === 'opaque';
 
         if (wasOpaque || (res && res.ok)) {
-          setStatus('✅ Message sent successfully!', 'success show');
+          setStatus('Message sent, thank you', 'success show');
           contactForm.reset();
           syncFormButton();
           setTimeout(() => status.classList.remove('show'), 3000);
         } else {
-          setStatus('❌ Failed to send. Please try again.', 'error show');
+          setStatus('The message did not send. Please try again', 'error show');
         }
       } catch (error) {
         console.error(error);
         setStatus(
-          '❌ Failed to send. Please check your connection and try again.',
+          'The message did not send. Check your connection and try again',
           'error show'
         );
       } finally {
