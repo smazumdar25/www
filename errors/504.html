@@ -6,7 +6,7 @@
   <title>504 Gateway Timeout | Soumya Mazumdar</title>
   <meta name="robots" content="noindex, follow">
   <meta name="description" content="Gateway Timeout: A server in the chain took too long to answer.">
-  <link rel="icon" href="/assets/images/Signature.png" type="image/png">
+  <link rel="icon" href="/assets/icons/signature-favicon.png" type="image/png">
   <script>
     (function () {
       var t = 'dark';
@@ -18,17 +18,16 @@
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/error.css">
+  <link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/error.css?v=2">
 </head>
 <body>
   <main class="shell">
     <section class="grid">
       <div class="avatar-card">
         <div class="avatar-ring">
-          <img src="/assets/images/Photo_Avatar.png" alt="Soumya Mazumdar avatar" width="192" height="192">
+          <img src="/assets/images/Photo_Avatar.avif" alt="Soumya Mazumdar avatar" width="192" height="192" fetchpriority="high" decoding="async">
         </div>
         <div class="code-chip"><span class="dot"></span><span class="chip-code">504</span>Waiting on upstream</div>
         <p class="caption">One server waited for another until it gave up. Neither of them will admit fault.</p>

@@ -13,6 +13,6 @@ Coffee
 Last update: 2026/11/27
 Language: English
 Standards: HTML5, CSS3, plain JavaScript
-Components: Ionicons, Google Fonts (Poppins), ORCID public API
+Components: Ionicons, Poppins, Simple Icons (all served from this site), ORCID public API
 Hosting: Cloudflare Workers static assets
 Folder naming convention: final_final_v3

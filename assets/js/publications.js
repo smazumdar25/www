@@ -332,14 +332,20 @@
     const fresh = cached && Date.now() - cached.time < CACHE_HOURS * 3600 * 1000;
     if (fresh) return;
 
-    try {
-      const entries = (await loadOrcidWorks()).map(toEntry).filter((e) => e.title);
-      writeCache(entries);
-      render(section, merge(manual, entries).all, Date.now());
-    } catch (error) {
-      // ORCID unreachable: keep whatever is already on the page
-      console.warn('Publications: ORCID sync skipped.', error);
-    }
+    // the network sync waits until the browser is idle so it never competes with the first paint
+    const sync = async () => {
+      try {
+        const entries = (await loadOrcidWorks()).map(toEntry).filter((e) => e.title);
+        writeCache(entries);
+        render(section, merge(manual, entries).all, Date.now());
+      } catch (error) {
+        // ORCID unreachable: keep whatever is already on the page
+        console.warn('Publications: ORCID sync skipped.', error);
+      }
+    };
+
+    if ('requestIdleCallback' in window) requestIdleCallback(sync, { timeout: 2000 });
+    else setTimeout(sync, 200);
   };
 
   if (document.readyState === 'loading') {
